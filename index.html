@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Academic Advising Portal</title>
+
+    <style>
+
+        /* GENERAL PAGE STYLING */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f1f4fa;
+            margin: 0;
+            padding: 30px;
+            color: #263247;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #172554, #4f46e5);
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(23, 37, 84, 0.2);
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+            font-size: 32px;
+        }
+
+        header p {
+            margin: 0;
+            color: #dbeafe;
+        }
+
+        /* CARDS */
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e5eaf3;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+        }
+
+        /* HEADINGS */
+        h2 {
+            color: #1e3a8a;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 23px;
+        }
+
+        h3 {
+            color: #334155;
+        }
+
+        /* ADVISOR CARDS */
+        .advisor-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .advisor {
+            background: #f8faff;
+            padding: 18px;
+            border-radius: 10px;
+            border-left: 5px solid #6366f1;
+        }
+
+        .advisor h3 {
+            margin-top: 0;
+            color: #3730a3;
+        }
+
+        .advisor p {
+            color: #64748b;
+            margin-bottom: 0;
+        }
+
+        /* FORM */
+        fieldset {
+            border: 1px solid #dbe3f0;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        legend {
+            color: #4338ca;
+            font-weight: bold;
+            padding: 0 10px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            margin: 8px 0 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            background: #f8fafc;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+            background: white;
+        }
+
+        /* BUTTON */
+        button {
+            background: linear-gradient(135deg, #4338ca, #6366f1);
+            color: white;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(67, 56, 202, 0.25);
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+        }
+
+        th {
+            background: #1e3a8a;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 13px 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:hover td {
+            background: #f1f5ff;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 600px) {
+
+            body {
+                padding: 15px;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .advisor-container {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th, td {
+                padding: 9px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Academic Advising Portal</h1>
+        <p>Your academic journey, guided by the right people.</p>
+    </header>
+
+
+    <!-- ADVISOR SECTION -->
+    <section class="card">
+
+        <h2>Our Academic Advisors</h2>
+
+        <div class="advisor-container">
+
+            <div class="advisor">
+                <h3>Dr. Layla Hassan</h3>
+                <p>Computer Science Department</p>
+            </div>
+
+            <div class="advisor">
+                <h3>Prof. Omar Khalid</h3>
+                <p>Mathematics Department</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- APPOINTMENT FORM -->
+    <section class="card">
+
+        <h2>Book an Appointment</h2>
+
+        <form id="appointmentForm" onsubmit="bookAppointment(event)">
+
+            <fieldset>
+
+                <legend>Appointment Details</legend>
+
+                <label for="studentName">Student Name</label>
+                <input type="text" id="studentName"
+                    placeholder="Enter your name" required>
+
+                <label for="advisor">Select Advisor</label>
+                <select id="advisor" required>
+                    <option value="">Choose an advisor</option>
+                    <option value="Dr. Layla Hassan">Dr. Layla Hassan</option>
+                    <option value="Prof. Omar Khalid">Prof. Omar Khalid</option>
+                </select>
+
+                <label for="appointmentDate">Appointment Date</label>
+                <input type="date" id="appointmentDate" required>
+
+                <label for="appointmentTime">Appointment Time</label>
+                <input type="time" id="appointmentTime" required>
+
+                <label for="purpose">Purpose of Appointment</label>
+                <select id="purpose" required>
+                    <option value="">Select purpose</option>
+                    <option value="Academic Guidance">Academic Guidance</option>
+                    <option value="Career Guidance">Career Guidance</option>
+                    <option value="Course Selection">Course Selection</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <button type="submit">Book Appointment</button>
+
+            </fieldset>
+
+        </form>
+
+    </section>
+
+
+    <!-- APPOINTMENT TABLE -->
+    <section class="card">
+
+        <h2>My Appointments</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Advisor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+
+            <tbody id="appointmentList">
+
+                <!-- Appointments will appear here -->
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        Academic Advising Portal | Student Support System
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        function bookAppointment(event) {
+
+            event.preventDefault();
+
+            // Get values from the form
+            var name = document.getElementById("studentName").value;
+            var advisor = document.getElementById("advisor").value;
+            var date = document.getElementById("appointmentDate").value;
+            var time = document.getElementById("appointmentTime").value;
+            var purpose = document.getElementById("purpose").value;
+
+            // Check whether all fields are filled
+            if (name == "" || advisor == "" || date == "" ||
+                time == "" || purpose == "") {
+
+                alert("Please fill all the fields.");
+                return;
+
+            }
+
+            // Get the appointment table
+            var table = document.getElementById("appointmentList");
+
+            // Create a new table row
+            var row = table.insertRow();
+
+            // Add appointment details to the row
+            var values = [name, advisor, date, time, purpose];
+
+            for (var i = 0; i < values.length; i++) {
+
+                var cell = row.insertCell();
+                cell.textContent = values[i];
+
+            }
+
+            // Show confirmation
+            alert("Appointment booked successfully!");
+
+            // Clear the form
+            document.getElementById("appointmentForm").reset();
+
+        }
+
+    </script>
+
+</body>
+</html>
